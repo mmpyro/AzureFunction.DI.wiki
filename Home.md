@@ -69,3 +69,21 @@ Of course you might build static container if registering object during AzureFun
 private static readonly IContainer _containerBuilder = new ContainerBuilder()
             .AddModule(new EventManagerModule()).Build();
 ```
+
+### ContainerBuilder
+ContainerBuilder allows for adding modules, transcient, scoped, singleton and class instances from which containers is builded.
+
+```cs
+private static readonly IContainer _containerBuilder = new ContainerBuilder()
+    .AddSingleton<IMessageProcessor, MessageProcessor>()
+    .AddTranscient<IPoisonMessageRepository, PoisonMessageRepository>()
+    .AddInstance(new ConsoleLogger())
+    .AddModule(new CommonModule())
+    .AddModule(new EventManagerModule()).Build();
+```
+
+###Resolve
+To resolve registered object invoke Resolve method on container instance. 
+```cs
+var messageProcessor = container.Resolve<IMessageProcessor>();
+```
