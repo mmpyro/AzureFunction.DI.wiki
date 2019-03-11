@@ -82,7 +82,7 @@ private static readonly IContainer _containerBuilder = new ContainerBuilder()
     .AddModule(new EventManagerModule()).Build();
 ```
 
-###Resolve
+### Resolve
 To resolve registered object invoke Resolve method on container instance. 
 ```cs
 var messageProcessor = container.Resolve<IMessageProcessor>();
