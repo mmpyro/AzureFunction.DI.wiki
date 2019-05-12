@@ -1,6 +1,16 @@
 # AzureFunction.DI
 It's light wrapper for Microsoft.Extensions.DependencyInjection package which allows to use Containers inside AzureFunction.
 
+### Download
+**Package Manager**
+```
+Install-Package AzureFunction.DI -Version 1.0.2
+```
+**.NET cli**
+```
+dotnet add package AzureFunction.DI --version 1.0.2
+```
+
 ### Module
 To define your own module class needs to implement IModule interface.
 ```cs
